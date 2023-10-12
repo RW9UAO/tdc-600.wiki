@@ -1,14 +1,14 @@
 ![](https://github.com/RW9UAO/tdc-600/blob/main/doc/cpld.gif)
 ПЛИСина семейства xc9500 с 5 вольт толерантными GPIO, что сильно облегчает работу.<br>
 ямаха обращается к регистрам WD37C65C, мне они все не нужны. достаточно двух - регистр статуса и регистр данных.<br>
-`				spi_dataR[15] <= 1'b1;		// header flag, not used
-				spi_dataR[14] <= nLDOR;
-				spi_dataR[13] <= MSX_A[0];
-				spi_dataR[12] <= MSX_nWR;
-				spi_dataR[11] <= MSX_nRD;
-				spi_dataR[10:8] <= 3'b000;	// free bits
-				// MSX write WD37C65C data or LDOR reg 
-				spi_dataR[7:0] <= MSX_D[7:0];
+`				spi_dataR[15] <= 1'b1;		// header flag, not used<br>
+				spi_dataR[14] <= nLDOR;<br>
+				spi_dataR[13] <= MSX_A[0];<br>
+				spi_dataR[12] <= MSX_nWR;<br>
+				spi_dataR[11] <= MSX_nRD;<br>
+				spi_dataR[10:8] <= 3'b000;	// free bits<br>
+				// MSX write WD37C65C data or LDOR reg <br>
+				spi_dataR[7:0] <= MSX_D[7:0];<br>
 `
 ПЛИСка готовит содержимое для SPI пересылки прописывая флаги и данные от ямахи в флоп и дергает ногой nwdcs. stm32 просыпается, вычитывает на максимально возможной скорости флаги и данные из CPLD.<br>
 в это время ямаха грустно ожидает флаг готовности от WD37C65C.<br>
